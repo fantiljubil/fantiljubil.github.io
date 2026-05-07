@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミーティング議事録 2026-04-30</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2535;
+    --border: rgba(255,255,255,0.08);
+    --blue: #3b82f6;
+    --blue2: #60a5fa;
+    --teal: #2dd4bf;
+    --gold: #fbbf24;
+    --red: #f87171;
+    --green: #4ade80;
+    --purple: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Hiragino Kaku Gothic Pro','Meiryo','Yu Gothic',sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 40px 20px 80px;
+  }
+  .page { max-width: 960px; margin: 0 auto; }
+  .report-header {
+    background: linear-gradient(135deg, #0d1b3e, #1a0d3e);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 20px;
+    padding: 40px 48px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%);
+  }
+  .header-tag { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--blue2); font-weight: 700; margin-bottom: 10px; }
+  .header-title { font-size: 2rem; font-weight: 900; margin-bottom: 20px; line-height: 1.2; }
+  .header-meta { display: flex; flex-wrap: wrap; gap: 20px; }
+  .meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--muted); }
+  .meta-item strong { color: var(--text); }
+  .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue2); flex-shrink: 0; }
+  .summary-box { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.25); border-left: 4px solid var(--blue); border-radius: 12px; padding: 24px 28px; margin-bottom: 32px; font-size: 0.97rem; line-height: 1.85; }
+  .summary-box h3 { color: var(--blue2); font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; font-weight: 700; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin: 40px 0 18px; }
+  .section-num { width: 32px; height: 32px; border-radius: 8px; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 800; flex-shrink: 0; }
+  .section-header h2 { font-size: 1.2rem; font-weight: 800; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 22px; transition: border-color 0.2s; }
+  .card:hover { border-color: rgba(255,255,255,0.2); }
+  .card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .card-body { font-size: 0.87rem; color: #94a3b8; line-height: 1.75; }
+  .card-body ul { padding-left: 14px; }
+  .card-body li { margin-bottom: 5px; }
+  .tag { display: inline-block; font-size: 0.7rem; padding: 2px 10px; border-radius: 20px; font-weight: 600; margin-bottom: 10px; }
+  .tag-blue  { background: rgba(59,130,246,0.15);  color: var(--blue2); }
+  .tag-teal  { background: rgba(45,212,191,0.12);  color: var(--teal); }
+  .tag-gold  { background: rgba(251,191,36,0.12);  color: var(--gold); }
+  .tag-red   { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag-green { background: rgba(74,222,128,0.12);  color: var(--green); }
+  .tag-purple{ background: rgba(167,139,250,0.12); color: var(--purple); }
+  .card-wide { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 16px; }
+  .card-wide .card-title { margin-bottom: 12px; }
+  .chat-demo { background: var(--bg3); border-radius: 12px; padding: 16px; margin-top: 12px; }
+  .chat-row { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; }
+  .chat-row.right { flex-direction: row-reverse; }
+  .chat-av { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+  .av-human { background: rgba(167,139,250,0.3); color: var(--purple); }
+  .av-ai    { background: rgba(59,130,246,0.3);  color: var(--blue2); }
+  .chat-bbl { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 9px 13px; font-size: 0.83rem; max-width: 80%; line-height: 1.6; color: #cbd5e1; }
+  .chat-row.right .chat-bbl { background: rgba(59,130,246,0.18); }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 24px 0; }
+  .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; }
+  .stat-val { font-size: 1.8rem; font-weight: 900; line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); }
+  .action-list { list-style: none; }
+  .action-list li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+  .action-list li:last-child { border-bottom: none; }
+  .action-check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--blue); flex-shrink: 0; margin-top: 1px; }
+  .action-text { line-height: 1.65; }
+  .action-text strong { color: var(--blue2); }
+  .quote { background: rgba(251,191,36,0.06); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 12px 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.75; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--blue), var(--purple), transparent); }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot { position: absolute; left: -25px; top: 5px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); background: var(--bg); }
+  .tl-time { font-size: 0.72rem; color: var(--blue2); font-weight: 700; letter-spacing: 1px; margin-bottom: 3px; }
+  .tl-content { font-size: 0.9rem; color: #94a3b8; line-height: 1.65; }
+  .tl-content strong { color: var(--text); }
+  .report-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; color: var(--muted); }
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+  @media (max-width: 600px) { body { padding: 20px 14px 60px; } .report-header { padding: 28px 22px; } .header-title { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="report-header">
+  <div class="header-tag">Meeting Report</div>
+  <h1 class="header-title">eBay販売・AIツール活用<br>定期ミーティング</h1>
+  <div class="header-meta">
+    <div class="meta-item"><div class="meta-dot"></div><strong>2026年4月30日（水）</strong>&nbsp;12:16〜</div>
+    <div class="meta-item"><div class="meta-dot"></div>収録時間：<strong>約43分</strong></div>
+    <div class="meta-item"><div class="meta-dot"></div>参加者：<strong>2名（対面）</strong></div>
+    <div class="meta-item"><div class="meta-dot"></div>文字起こし：<strong>Whisper medium</strong></div>
+  </div>
+</div>
+<div class="summary-box">
+  <h3>ミーティング概要</h3>
+  eBay無在庫販売に取り組む2名が対面で意見交換。主な議題は①AI・ツールを使ったリサーチ効率化、②Chrome拡張「サーチバー」の活用、③eBayオファー交渉の戦略・自動化、④出品管理ツール（モノダス・マメツール）の比較、⑤資材・PC価格高騰など外部環境の動向。互いの知見を共有しながら、実務改善のヒントを多数交換した。
+</div>
+<div class="section-header"><div class="section-num">1</div><h2>ミーティングの流れ</h2></div>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">00:00〜10:00</div><div class="tl-content"><strong>AIリサーチの実演・評価</strong>　Dispatchアプリ経由でAIに「過去1年・500ドル以上・ライバル3点以下」という条件でリサーチを依頼した結果を共有。カメラ・ハイファイオーディオなど中古品ジャンルでは精度に課題があるが、国内新品やAmazon向けは有効。</div></div>
+  <div class="tl-item"><div class="tl-dot" style="border-color:var(--teal)"></div><div class="tl-time">10:00〜18:00</div><div class="tl-content"><strong>Chrome拡張「サーチバー」の紹介</strong>　テキスト選択→複数サイト一括検索を実現する拡張機能を実演。カスタム検索URLはAIに生成させる方法も紹介。さらに検索結果の自動次ページ読み込み（Auto Page）拡張も共有。</div></div>
+  <div class="tl-item"><div class="tl-dot" style="border-color:var(--gold)"></div><div class="tl-time">18:00〜30:00</div><div class="tl-content"><strong>eBay利益率・仕入れ戦略の意見交換</strong>　利益率10〜12%前後の実態を共有。国内カメラ店仕入れの難しさ、名古屋エリアの市場感、中古カメラのスペック判断力の重要性などを議論。</div></div>
+  <div class="tl-item"><div class="tl-dot" style="border-color:var(--red)"></div><div class="tl-time">23:00〜29:00</div><div class="tl-content"><strong>オファー対応の課題と解決策</strong>　カウンターオファーで支払いが遅延する問題→「定価変更＋即購入誘導」の手法を共有。低額オファーの自動拒否設定（8割以下）の要望。LoCodeでの自動化も検討。</div></div>
+  <div class="tl-item"><div class="tl-dot" style="border-color:var(--purple)"></div><div class="tl-time">29:00〜43:00</div><div class="tl-content"><strong>外部環境・ツール比較</strong>　Lenovo価格変更ポリシー問題、資材高騰を議論。出品管理ツール「モノダス」のAI背景除去機能を実演。「マメツール」との比較・使い勝手も意見交換。最後はランチへ移動。</div></div>
+</div>
+<div class="section-header"><div class="section-num">2</div><h2>トピック別 詳細サマリー</h2></div>
+<div class="card-wide">
+  <div class="tag tag-blue">🤖 AIリサーチ活用</div>
+  <div class="card-title">AIへのリサーチ依頼と精度の評価</div>
+  <div class="chat-demo">
+    <div class="chat-row right"><div class="chat-av av-human">人</div><div class="chat-bbl">過去1年で販売履歴があって、500ドル以上で、ライバルが3点以下の狙い目商品をリサーチして</div></div>
+    <div class="chat-row"><div class="chat-av av-ai">AI</div><div class="chat-bbl">（カメラ・楽器・ハイファイオーディオ等のリスト出力）　※ライバル数・価格帯の絞り込みには精度課題あり</div></div>
+  </div>
+  <div class="card-body" style="margin-top:14px;"><ul><li>Dispatchアプリ経由でAIを呼び出し、スマホから検索を依頼</li><li>新品・Amazon向け国内商品のリサーチは精度が高い</li><li>中古品（カメラ・楽器等）はモデル違い・色違い等の除外判断が困難 → 経験による補完が必要</li><li>「全体感は出せるが、具体的商品まで絞るのはまだ苦労する」</li></ul></div>
+</div>
+<div class="card-wide">
+  <div class="tag tag-teal">🔍 Chrome拡張 サーチバー</div>
+  <div class="card-title">テキスト選択→複数サイト一括検索</div>
+  <div class="card-body"><ul><li>商品名を選択するだけで Terapeak・Amazon・Digimart 等を一括検索</li><li>カスタム検索URL は AI（ChatGPT / Gemini / Claude）に「サーチバー用のURL生成して」と頼めば一発で生成</li><li>関連拡張：<strong>Auto Page</strong>（検索結果の次ページを自動読み込み、スクロールで続きが出る）</li></ul></div>
+  <div class="quote">「AIに来て見ると、URL生成してくれるので、それを貼り付けるだけ。最初は自分で考えてやってたのに」</div>
+</div>
+<div class="card-grid">
+  <div class="card"><div class="tag tag-gold">💡 テクニック</div><div class="card-title">支払い遅延を防ぐ「定価変更」手法</div><div class="card-body"><ul><li>カウンターオファーで購入 → 後日支払いが可能になる</li><li>対策：メッセージで金額合意後、<strong>リスト価格を変更</strong>して即購入を促す</li><li>即購入 = 支払い確定 になるため遅延リスクを排除</li></ul></div></div>
+  <div class="card"><div class="tag tag-red">⚡ 要望</div><div class="card-title">低額オファーの自動拒否</div><div class="card-body"><ul><li>「定価の8割以下は自動で拒否したい」というニーズ</li><li>eBay標準設定では3〜4個単位でしか設定できず、細かい閾値変更が不可</li><li>→ LoCode での自動化を検討中</li><li>オファー量：1日3〜4件、出品数約700点</li></ul></div></div>
+  <div class="card"><div class="tag tag-purple">🌍 バイヤー対応</div><div class="card-title">国別オファー戦略</div><div class="card-body"><ul><li>バイヤーの国によってカウンターオファーの内容を変えている</li><li>全オファー受け入れ設定中（需要のある商品を把握するため）</li><li>「どの商品にオファーが来るか＝需要の把握」が目的</li></ul></div></div>
+</div>
+<div class="card-wide">
+  <div class="tag tag-green">🛠 ツール比較</div>
+  <div class="card-title">出品管理ツール：モノダス vs マメツール</div>
+  <div class="card-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;">
+      <div style="background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.2);border-radius:10px;padding:14px;"><div style="color:var(--green);font-weight:700;margin-bottom:8px;">✅ モノダス</div><ul style="font-size:0.84rem;color:#94a3b8;padding-left:14px;"><li>AI背景除去機能が最近追加（生成AI活用）</li><li>出品UIが直感的で分かりやすい</li><li>開発者が超高速で機能追加</li><li>ツールのみ、コミュニティは小規模</li></ul></div>
+      <div style="background:rgba(96,165,250,0.06);border:1px solid rgba(96,165,250,0.2);border-radius:10px;padding:14px;"><div style="color:var(--blue2);font-weight:700;margin-bottom:8px;">📋 マメツール</div><ul style="font-size:0.84rem;color:#94a3b8;padding-left:14px;"><li>CSV/セル操作ベースの管理が得意</li><li>慣れるまでやや難易度高め</li><li>コスト面は安価</li><li>慣れれば活用幅が広い</li></ul></div>
+    </div>
+  </div>
+</div>
+<div class="section-header"><div class="section-num">3</div><h2>共有された数値・KPI</h2></div>
+<div class="stats-row">
+  <div class="stat-box"><div class="stat-val" style="color:var(--blue2)">10〜12<span style="font-size:1rem">%</span></div><div class="stat-label">月間利益率（目安）</div></div>
+  <div class="stat-box"><div class="stat-val" style="color:var(--teal)">〜700<span style="font-size:1rem">点</span></div><div class="stat-label">現在の出品数</div></div>
+  <div class="stat-box"><div class="stat-val" style="color:var(--gold)">3〜4<span style="font-size:1rem">件/日</span></div><div class="stat-label">受信オファー数</div></div>
+  <div class="stat-box"><div class="stat-val" style="color:var(--purple)">500<span style="font-size:1rem">ドル〜</span></div><div class="stat-label">AIリサーチ対象価格帯</div></div>
+</div>
+<div class="section-header"><div class="section-num">4</div><h2>外部環境・注目トピック</h2></div>
+<div class="card-grid">
+  <div class="card"><div class="card-icon">⚠️</div><div class="tag tag-red">要注意</div><div class="card-title">Lenovo：出荷前価格変更ポリシー</div><div class="card-body">受注後・出荷前であれば価格を変更できるという方針が浮上。注文時10万円→出荷前15万円という事態が起こりうる。他メーカーでも同様の事例あり。<br><br><strong>→ 仕入れ計画に要注意</strong></div></div>
+  <div class="card"><div class="card-icon">📈</div><div class="tag tag-gold">価格高騰</div><div class="card-title">資材・部材の供給不足</div><div class="card-body">シュンナー・ラッカー・セミセンターなど各種部材が品薄。価格が4〜5倍程度に上昇している品目も。建築業界でも同様の問題が深刻化。<br><br><strong>→ 在庫確保・先行仕入れを検討</strong></div></div>
+  <div class="card"><div class="card-icon">🎯</div><div class="tag tag-teal">市場感</div><div class="card-title">国内カメラ仕入れの現状</div><div class="card-body">名古屋エリアは東京から仕入れに来る業者が「名古屋いい」と言う穴場の可能性あり。中古カメラ30%利益を出している人は仕入れ先・目利きのやり方が根本的に異なる印象。</div></div>
+</div>
+<div class="section-header"><div class="section-num">5</div><h2>ネクストアクション（確認事項）</h2></div>
+<ul class="action-list">
+  <li><div class="action-check"></div><div class="action-text"><strong>サーチバー拡張を導入・設定</strong>する。カスタム検索URLはAIに生成させてカスタムサーチに登録。</div></li>
+  <li><div class="action-check"></div><div class="action-text"><strong>Auto Page拡張</strong>（検索結果自動次ページ読み込み）を導入する。</div></li>
+  <li><div class="action-check"></div><div class="action-text"><strong>低額オファー自動拒否</strong>の設定を見直す。LoCodeへの組み込みも検討。出品時に「定価のX割以下を拒否」の値を仕込む。</div></li>
+  <li><div class="action-check"></div><div class="action-text"><strong>カウンターオファー問題</strong>：交渉後は「定価変更→即購入誘導」の手法を試す（支払い遅延防止）。</div></li>
+  <li><div class="action-check"></div><div class="action-text"><strong>モノダスのAI機能</strong>（背景除去）を実務に取り込む。</div></li>
+  <li><div class="action-check"></div><div class="action-text"><strong>Lenovoの価格変更ポリシー</strong>を確認し、仕入れ・納期計画を再評価する。</div></li>
+</ul>
+<div class="report-footer">
+  本レポートはWhisper（medium）による音声文字起こし + AI要約により自動生成されました。<br>
+  一部聞き取りが困難な箇所は文脈から補完しています。　／　生成日時：2026-04-30
+</div>
+</div>
+</body>
+</html>
